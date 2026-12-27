@@ -1,0 +1,5 @@
+import {
+  "v0455412-ui/moonopml" @opml,
+}
+
+pkgtype(kind: "executable")
