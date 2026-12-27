@@ -1,0 +1,66 @@
+// Generated file, DON'T EDIT IT
+package "v0455412-ui/moonopml"
+
+// Values
+pub fn decode_entities(String) -> String
+
+pub fn dedupe(Array[Feed]) -> Array[Feed]
+
+pub fn escape_attr(String) -> String
+
+pub fn escape_text(String) -> String
+
+pub fn feeds(Document) -> Array[Feed]
+
+pub fn merge_feeds(Array[Feed], Array[Feed]) -> Array[Feed]
+
+pub fn normalize_url_key(String) -> String
+
+pub fn parse(String) -> Result[Document, String]
+
+pub fn stats(Document) -> Stats
+
+pub fn to_json(Array[Feed]) -> String
+
+pub fn to_markdown(String, Array[Feed]) -> String
+
+pub fn to_opml(String, Array[Feed]) -> String
+
+pub fn validate(Document) -> Array[String]
+
+// Errors
+
+// Types and methods
+pub(all) struct Document {
+  title : String
+  outlines : Array[Outline]
+}
+
+pub(all) struct Feed {
+  title : String
+  xml_url : String
+  html_url : String
+  category : String
+  folder : String
+}
+
+pub(all) struct Outline {
+  text : String
+  title : String
+  type_ : String
+  xml_url : String
+  html_url : String
+  category : String
+  children : Array[Outline]
+}
+
+pub(all) struct Stats {
+  outlines : Int32
+  folders : Int32
+  feeds : Int32
+  duplicates : Int32
+}
+
+// Type aliases
+
+// Traits
