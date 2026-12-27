@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+  <head><title>Feed Reader B</title></head>
+  <body>
+    <outline text="减速慢行∞" type="rss" xmlUrl="http://example.com/slow-down.xml/"/>
+    <outline text="Science Weekly" type="rss" xmlUrl="https://example.com/science.xml"/>
+  </body>
+</opml>
