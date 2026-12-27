@@ -140,3 +140,34 @@ test "invalid input is rejected with a reason" {
     Err(msg) => inspect(msg.contains("unclosed"), content="true")
   }
 }
+
+///|
+test "url normalization unifies scheme, host case, port, slash, fragment" {
+  inspect(
+    @moonopml.normalize_url_key("HTTP://Example.COM:80/feed/#top"),
+    content=@moonopml.normalize_url_key("https://example.com/feed"),
+  )
+  inspect(
+    @moonopml.normalize_url_key("https://example.com:443/Feed"),
+    content="https://example.com/Feed",
+  )
+}
+
+///|
+test "validate flags duplicates and bad urls, stats counts them" {
+  let xml =
+    #|<opml version="2.0"><head><title>t</title></head><body>
+    #|<outline text="A" type="rss" xmlUrl="https://a.example/feed"/>
+    #|<outline text="A again" type="rss" xmlUrl="http://A.example/feed/"/>
+    #|<outline text="B" type="rss" xmlUrl="ftp://b.example/feed"/>
+    #|</body></opml>
+  let doc = match @moonopml.parse(xml) {
+    Ok(doc) => doc
+    Err(msg) => fail(msg)
+  }
+  let issues = @moonopml.validate(doc)
+  inspect(issues.length(), content="2")
+  let s = @moonopml.stats(doc)
+  inspect(s.feeds, content="3")
+  inspect(s.duplicates, content="1")
+}
